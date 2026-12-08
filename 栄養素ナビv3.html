@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>栄養素ナビ</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f1ea;--glass:rgba(243,241,234,.86);--card:#fff;--tx:#17231d;--sub:#6b766f;--bd:#e4e1d7;--ac:#1b6b4d;--ac2:#7bd389;--vit:#e0802a;--min:#3e6fb8;--good:#17794a;--goodbg:#e3f4e8;--bad:#c4412f;--badbg:#fbe8e4;--sh:0 1px 2px rgba(20,40,30,.05),0 6px 18px rgba(20,40,30,.06);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1411;--glass:rgba(14,20,17,.86);--card:#18211c;--tx:#e9f0ea;--sub:#93a199;--bd:#26322b;--ac:#6fd49a;--ac2:#2f8f63;--vit:#f2a24d;--min:#7aaef0;--good:#76e0a0;--goodbg:#173424;--bad:#ff907f;--badbg:#3b2320;--sh:0 1px 2px rgba(0,0,0,.4)}}
+:root[data-theme="dark"]{--bg:#0e1411;--glass:rgba(14,20,17,.86);--card:#18211c;--tx:#e9f0ea;--sub:#93a199;--bd:#26322b;--ac:#6fd49a;--ac2:#2f8f63;--vit:#f2a24d;--min:#7aaef0;--good:#76e0a0;--goodbg:#173424;--bad:#ff907f;--badbg:#3b2320;--sh:0 1px 2px rgba(0,0,0,.4)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.65 "Zen Kaku Gothic New",-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:10}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:12px 16px 10px;z-index:5}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+h1{font-size:21px;margin:0;font-weight:900;letter-spacing:.02em}h1 span{color:var(--ac)}
+.seg{display:flex;background:var(--card);border:1px solid var(--bd);border-radius:99px;padding:2px}
+.seg button{border:0;background:none;color:var(--sub);font:inherit;font-size:12.5px;font-weight:700;padding:3px 12px;border-radius:99px}
+.seg button.on{background:var(--ac);color:var(--bg)}
+input{width:100%;padding:12px 16px;border:1px solid var(--bd);border-radius:14px;background:var(--card);color:var(--tx);font:inherit;font-size:16px;box-shadow:var(--sh)}
+input:focus{outline:2px solid var(--ac2)}
+.chips{display:flex;gap:6px;margin-top:9px;overflow-x:auto;scrollbar-width:none}.chips:empty{display:none}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:5px 14px;font:inherit;font-size:13px;font-weight:500;white-space:nowrap}
+.chip.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.hero{position:relative;overflow:hidden;margin:12px auto 0;width:calc(100% - 32px);max-width:608px;padding:18px 20px 18px;border-radius:24px;color:#fff;background:linear-gradient(135deg,#1f7a58 0%,#0f3f2f 100%);box-shadow:0 10px 30px rgba(15,63,47,.25)}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero::before{width:190px;height:190px;right:-50px;top:-70px}.hero::after{width:110px;height:110px;right:50px;bottom:-60px;background:rgba(123,211,137,.18)}
+.hero>*{position:relative;z-index:1}
+.hbar{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.18em;opacity:.9}
+.hbar i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:9px;background:rgba(255,255,255,.18);font-size:15px;letter-spacing:0}
+.hcopy{font-size:23px;line-height:1.35;font-weight:900;margin:14px 0 4px}
+.hsub{font-size:13px;opacity:.82;margin:0}
+.hst{display:flex;gap:8px;margin-top:16px}
+.hst div{flex:1;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:8px 6px;text-align:center;font-size:11px;line-height:1.3}
+.hst b{display:block;font-size:20px;font-weight:900}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cb{border:1px solid var(--bd);background:var(--card);border-radius:14px;padding:11px 12px;text-align:left;font:inherit;color:var(--tx);font-size:13.5px;font-weight:700;box-shadow:var(--sh);display:flex;gap:8px;align-items:center;line-height:1.35}
+.cb i{font-style:normal;font-size:20px}
+.fb{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;padding:11px 14px;border-radius:14px;background:var(--goodbg);color:var(--good);font-size:13.5px;font-weight:700}
+.fb button{border:0;background:var(--card);color:var(--tx);font:inherit;font-size:12px;font-weight:700;border-radius:99px;padding:4px 12px;white-space:nowrap}
+.fn{font-size:12px;color:var(--sub);margin:-2px 4px 6px}
+main{padding:4px 16px 110px;max-width:640px;margin:0 auto}
+.card{background:var(--card);border-radius:18px;margin:10px 0;overflow:hidden;box-shadow:var(--sh);border:1px solid var(--bd)}
+.hd{display:flex;align-items:center;gap:10px;padding:14px 12px 14px 16px;cursor:pointer}
+.tag{font-size:11px;font-weight:700;color:#fff;border-radius:7px;padding:1px 8px;background:var(--ac);white-space:nowrap}
+.tag.v{background:var(--vit)}.tag.m{background:var(--min)}
+.nm{font-weight:900;font-size:16.5px;flex:1}
+.st{border:0;background:none;font-size:22px;line-height:1;color:var(--bd);padding:2px 4px}.st.on{color:#f2b600}
+.arr{color:var(--sub);font-size:11px}
+.sm{padding:0 16px 14px;color:var(--sub);font-size:13px;margin-top:-8px}
+.bd{display:none;padding:0 16px 16px;border-top:1px solid var(--bd)}.open .bd{display:block}
+h3{font-size:12px;margin:16px 0 6px;color:var(--sub);letter-spacing:.08em;font-weight:700}
+.f{margin:9px 0}.f .r{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;gap:8px}
+.f .r small{color:var(--sub)}
+.pc{font-size:11.5px;font-weight:700;color:var(--good);background:var(--goodbg);border-radius:6px;padding:0 6px;margin-left:6px}
+.pc.over{color:var(--bad);background:var(--badbg)}
+.bar{height:6px;background:var(--bd);border-radius:4px;margin-top:4px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--ac2),var(--ac))}
+.hit{background:#ffd95a66;border-radius:4px}
+.p{padding:9px 12px;border-radius:12px;margin:6px 0;font-size:13.5px;line-height:1.55}
+.p.g{background:var(--goodbg)}.p.b{background:var(--badbg)}
+.p b{margin-right:4px}.g b{color:var(--good)}.b b{color:var(--bad)}
+.note{font-size:12px;color:var(--sub);margin-top:14px}
+.empty{text-align:center;color:var(--sub);padding:50px 0}
+.rg{display:flex;justify-content:space-between;font-size:13px;background:var(--bg);border-radius:10px;padding:7px 12px;margin-top:8px}
+.rk{display:flex;justify-content:space-between;align-items:center;font-size:14px;padding:7px 0;border-bottom:1px dashed var(--bd)}.rk:last-child{border:0}
+.prl{margin-top:10px;background:var(--bg);border-radius:12px;padding:8px 12px;font-size:13px}
+.big{font-size:26px;font-weight:900;color:var(--ac);line-height:1}.big small{font-size:13px;margin-left:2px;color:var(--sub)}
+.pro{padding:14px 12px 14px 16px}
+.pro .t{display:flex;align-items:center;gap:8px}
+.pro .m2{display:flex;gap:14px;font-size:12.5px;color:var(--sub);margin-top:8px}.pro .m2 b{color:var(--tx)}
+.ig{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0 2px;padding:10px 12px;border-radius:12px;font-size:13.5px;font-weight:700;color:#fff;text-decoration:none;background:linear-gradient(45deg,#f58529,#dd2a7b 55%,#8134af)}.pro .ig{margin:12px 0 0}.igi{display:inline-flex;align-items:center;gap:4px;vertical-align:middle;margin-left:6px;padding:2px 9px 2px 7px;border-radius:99px;font-size:11px;font-weight:700;color:#fff;text-decoration:none;background:linear-gradient(45deg,#f58529,#dd2a7b 55%,#8134af)}.mac{font-size:11.5px;color:var(--sub);margin-top:2px}.mac b{color:var(--tx);font-weight:700}
+.mc{display:flex;height:6px;border-radius:4px;overflow:hidden;margin-top:8px;background:var(--bd)}.mc i{display:block;height:100%}.mc .a1{background:#4a8fe0}.mc .a2{background:#e8a33a}.mc .a3{background:#5cb86c}
+.igl{display:inline-flex;width:auto!important;height:auto!important}
+
+.igi{padding:2px 9px 2px 7px}.ig{padding:10px 12px;gap:8px}
+.kv .top{display:flex;align-items:baseline;gap:8px}.kv .kk{font-size:32px;font-weight:900;color:var(--ac);line-height:1}.kv .kk small{font-size:13px;color:var(--sub);margin-left:3px}
+.stt{display:flex;gap:8px;margin-top:10px}.stt div{flex:1;background:var(--bg);border-radius:12px;padding:8px 4px;text-align:center;font-size:11px;color:var(--sub);line-height:1.4}.stt b{display:block;font-size:17px;color:var(--tx)}
+.gr{display:flex;align-items:center;gap:7px;margin:12px 0 4px;flex-wrap:wrap}.gr input{width:84px;padding:7px 10px;border-radius:10px;font-size:16px;text-align:center;box-shadow:none}.gr button{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:4px 11px;font:inherit;font-size:12px}
+.hs h3{margin:14px 4px 6px}.hc{display:flex;flex-wrap:wrap;gap:6px}.hc button{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:5px 12px;font:inherit;font-size:13px}.hc small{color:var(--sub);margin-left:4px;font-size:11px}
+.addb{border:0;border-radius:12px;background:var(--ac);color:var(--bg);font:inherit;font-size:13.5px;font-weight:700;padding:9px 14px;margin:8px 8px 0 0}.addb.wide{display:block;width:100%;margin:10px 0}
+.lnk{border:0;background:none;color:var(--sub);font:inherit;font-size:12.5px;text-decoration:underline;padding:6px}
+.ff{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.ff label{font-size:12px;color:var(--sub);display:flex;flex-direction:column;gap:3px}.ff label:first-child{grid-column:1/3}.ff input{padding:9px 12px;font-size:16px;border-radius:10px;box-shadow:none}
+.fbtn{display:flex;align-items:center;flex-wrap:wrap}
+#lp{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(68px + env(safe-area-inset-bottom,0px));z-index:7;border:0;border-radius:99px;background:var(--tx);color:var(--bg);font:inherit;font-size:13px;padding:9px 18px;box-shadow:0 6px 20px rgba(0,0,0,.25);white-space:nowrap}
+#sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);display:flex;align-items:flex-end}#sheet[hidden]{display:none}
+.sb{width:100%;max-width:640px;margin:0 auto;max-height:88%;overflow:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom,0px))}
+.sbh{display:flex;justify-content:space-between;align-items:center;font-size:17px}
+.li{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px dashed var(--bd);font-size:14px}.ln{flex:1;font-weight:700}.lg{width:76px;padding:6px 8px;font-size:16px;text-align:center;border-radius:10px;box-shadow:none}.lk{min-width:64px;text-align:right}
+@media(prefers-reduced-motion:no-preference){.spl{animation:bnc 1.1s ease-in-out infinite}.spb i{animation:ld 1s ease-out forwards}}
+@keyframes bnc{50%{transform:translateY(-8px)}}
+@keyframes ld{from{width:0}to{width:100%}}
+#splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;color:#fff;background:radial-gradient(circle at 70% 20%,#2a8f68 0,transparent 55%),linear-gradient(135deg,#1f7a58,#0b3326);transition:opacity .55s,visibility .55s}
+#splash.out{opacity:0;visibility:hidden}#splash.now{transition:none}
+.spi{text-align:center}.spl{width:150px;margin:0 auto 6px;line-height:0}.spl svg{width:100%;height:auto}
+.spt{font-size:30px;font-weight:900;letter-spacing:.04em}.spt span{color:#8fe3a0}
+.sps{font-size:11px;letter-spacing:.3em;opacity:.7;margin-top:2px}
+.spb{width:130px;height:4px;border-radius:4px;background:rgba(255,255,255,.2);margin:22px auto 0;overflow:hidden}.spb i{display:block;height:100%;width:100%;border-radius:4px;background:#8fe3a0}
+.sec{font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.1em;margin:22px 4px 0}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--bd);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));z-index:6}
+nav button{flex:1;border:0;background:none;color:var(--sub);font:inherit;font-size:10.5px;font-weight:700;padding:4px 0;display:flex;flex-direction:column;align-items:center;gap:1px}
+nav button i{font-style:normal;font-size:20px;filter:grayscale(1);opacity:.7}
+nav button.on{color:var(--ac)}nav button.on i{filter:none;opacity:1}
+</style></head><body>
+<div id="splash"><div class="spi"><div class="spl" id="spl"></div><div class="spt">栄養素<span>ナビ</span></div><div class="sps">NUTRITION NAVI</div><div class="spb"><i></i></div></div></div>
+<div class="hero"><div class="hbar"><i>🥗</i>NUTRITION NAVI</div><p class="hcopy">何を食べれば、<br>何が摂れる？</p><p class="hsub">栄養素・食材・食べ合わせを、ひと目で検索。</p><div class="hst" id="hs"></div></div>
+<header><div class="top"><h1>栄養素<span>ナビ</span></h1><div class="seg" id="sex"></div></div>
+<input id="q" type="search"><div class="chips" id="chips"></div></header>
+<main id="list"></main><button id="lp" hidden></button><div id="sheet" hidden></div><nav id="tabs"></nav>
+<script>
+const N=[
+["A","v","ビタミンA","μgRAE","目・皮膚・粘膜の健康維持、免疫。過剰(レバー連日・サプリ)は頭痛や妊娠中の催奇形性リスク。","鶏レバー,50g,7000;豚レバー,50g,6500;うなぎ,100g,1500;銀だら,100g,1500;あなご,100g,890;牛レバー,50g,550;にんじん,50g,360;春菊,70g,266;かぼちゃ,80g,264;ほうれん草,70g,245","野菜はβ-カロテンとして摂れば必要な分だけ変換されるので過剰になりにくい。"],
+["B1","v","ビタミンB1","mg","糖質をエネルギーに変える。疲労回復、神経機能。不足で脚気・倦怠感。","豚ヒレ肉,100g,1.3;豚もも肉,100g,0.9;うなぎ,100g,0.75;豚ロース肉,100g,0.69;生ハム,50g,0.45;たらこ,50g,0.36;ひまわりの種,20g,0.34;グリーンピース,80g,0.3;枝豆,80g,0.25;玄米ご飯,150g,0.25","水溶性。茹で汁に溶けるので汁ごと食べると◎。"],
+["B2","v","ビタミンB2","mg","脂質・糖質の代謝を助け、皮膚・粘膜・髪を守る。不足で口内炎・口角炎。","豚レバー,50g,1.8;牛レバー,50g,1.5;鶏レバー,50g,0.9;うなぎ,100g,0.48;ぶり,100g,0.36;さば,100g,0.31;牛乳,200ml,0.3;納豆,50g,0.28;アーモンド,25g,0.26;卵,1個,0.22","光に弱いので透明容器の保存に注意。"],
+["B6","v","ビタミンB6","mg","たんぱく質の代謝、神経伝達物質の合成、皮膚の健康。","まぐろ赤身,100g,0.85;かつお,100g,0.76;鶏むね肉,100g,0.64;鮭,100g,0.64;鶏ささみ,100g,0.62;さんま,100g,0.54;牛レバー,50g,0.45;バナナ,1本,0.38;ピスタチオ,30g,0.37;さつまいも,100g,0.26","たんぱく質を多く摂る人ほど必要量が増える。"],
+["B12","v","ビタミンB12","μg","赤血球の生成、神経の維持。動物性食品にのみ含まれ、菜食では不足しやすい。","しじみ,50g,34;牛レバー,50g,26;あさり,50g,26;鶏レバー,50g,22;牡蠣,75g,21;にしん,100g,17;さんま,100g,16;いくら,30g,14;豚レバー,50g,13;さば,100g,12","胃の内因子が必要。胃切除・高齢・一部の糖尿病薬で吸収低下。"],
+["F","v","葉酸","μg","細胞分裂・DNA合成、赤血球の生成。妊娠前後は胎児の神経管閉鎖障害の予防に重要。","鶏レバー,50g,650;牛レバー,50g,500;豚レバー,50g,405;枝豆,80g,256;菜の花,70g,238;モロヘイヤ,70g,175;ブロッコリー,70g,154;ほうれん草,70g,147;アスパラガス,70g,133;いちご,100g,90","熱と水に弱い。茹ですぎ注意。"],
+["Nc","v","ナイアシン","mgNE","エネルギー産生に関わる補酵素(NAD)。皮膚・粘膜・神経の健康。不足でペラグラ。","かつお,100g,25;まぐろ赤身,100g,23;鶏ささみ,100g,22;鶏むね肉,100g,21;豚ヒレ肉,100g,15;さば,100g,14;鮭,100g,12;豚レバー,50g,10;牛レバー,50g,9;落花生,25g,5","体内合成分を含むナイアシン当量(mgNE)の概算値。"],
+["C","v","ビタミンC","mg","抗酸化、コラーゲン合成、鉄の吸収促進、ストレス対応。","ゴールドキウイ,100g,140;芽キャベツ,70g,112;ブロッコリー,70g,98;菜の花,70g,91;赤ピーマン,50g,85;黄ピーマン,50g,75;柿,100g,70;グリーンキウイ,100g,69;いちご,100g,62;ゴーヤ,70g,53","水・熱で失われやすい。生か短時間加熱がおすすめ。喫煙で消費増。"],
+["D","v","ビタミンD","μg","カルシウム吸収を促し骨を強くする。免疫機能。日光でも体内合成される。","紅鮭,100g,33;まいわし,100g,32;にしん,100g,22;うなぎ,100g,19;さんま,100g,16;しらす干し,20g,12;ぶり,100g,8;さば,100g,5;卵,1個,1.9;きくらげ(乾),2g,1.7","日光不足の冬や屋内中心の生活で不足しやすい。"],
+["E","v","ビタミンE","mg","強い抗酸化作用で細胞膜の酸化を防ぐ。血流の維持。","アーモンド,25g,7.6;ひまわり油,大さじ1,4.7;モロヘイヤ,70g,4.5;うなぎ,100g,4.4;かぼちゃ,80g,3.9;たらこ,50g,3.6;明太子,50g,3.3;ひまわりの種,20g,2.4;アボカド,1/2個,2.3;赤ピーマン,50g,2.2","酸化した油・揚げ油で損失しやすい。"],
+["K","v","ビタミンK","μg","血液凝固、骨へのカルシウム定着。","モロヘイヤ,70g,448;春菊,70g,322;納豆,50g,300;ほうれん草,70g,189;大根葉,70g,189;菜の花,70g,175;小松菜,70g,147;にら,70g,126;ブロッコリー,70g,112;キャベツ,100g,78","抗凝固薬(ワルファリン)服用中は納豆・青汁を医師に相談。"],
+["Ca","m","カルシウム","mg","骨・歯の材料、筋肉の収縮、神経伝達。日本人は不足しがち。","厚揚げ,100g,240;牛乳,200ml,220;ししゃも,3尾,198;プロセスチーズ,25g,158;木綿豆腐,150g,129;ヨーグルト,100g,120;小松菜,70g,119;煮干し,5g,110;しらす干し,20g,104;桜えび(素干し),5g,100","一度に大量だと吸収率が下がる。数回に分けて。"],
+["Fe","m","鉄","mg","ヘモグロビンの材料で全身に酸素を運ぶ。不足で貧血・疲れやすさ。","豚レバー,50g,6.5;鶏レバー,50g,4.5;牛赤身もも,100g,2.7;牛レバー,50g,2.0;小松菜,70g,2.0;かつお,100g,1.9;あさり,50g,1.9;納豆,50g,1.7;ほうれん草,70g,1.4;高野豆腐,1個,1.2","動物性のヘム鉄は吸収率15〜25%、植物性の非ヘム鉄は2〜5%。"],
+["Zn","m","亜鉛","mg","味覚・免疫、たんぱく質合成、皮膚や髪、生殖機能。不足で味覚障害。","牡蠣,75g,10.5;牛赤身もも,100g,4.0;豚レバー,50g,3.4;牛レバー,50g,2.0;鶏レバー,50g,1.7;カシューナッツ,25g,1.3;納豆,50g,1.0;高野豆腐,1個,0.9;卵,1個,0.65;ごま,10g,0.6","サプリでの過剰摂取は銅欠乏の原因に。"],
+["Mg","m","マグネシウム","mg","300以上の酵素反応、筋肉・神経、骨、血圧の調整。","木綿豆腐,150g,83;ひまわりの種,20g,78;玄米ご飯,150g,74;アーモンド,25g,72;カシューナッツ,25g,60;落花生,25g,50;納豆,50g,50;豆乳,200ml,50;牡蠣,75g,49;ほうれん草,70g,48","アルコールや加工食品中心の食事で不足しやすい。"],
+["K+","m","カリウム","mg","ナトリウム(塩分)の排出を促し血圧を下げる。筋肉・神経の働き。","切干大根,20g,700;さといも,100g,640;アボカド,1/2個,500;ほうれん草,70g,480;枝豆,80g,472;豚ヒレ肉,100g,430;じゃがいも,100g,410;鮭,100g,380;バナナ,1本,360;納豆,50g,330","腎機能が低下している人は制限が必要な場合あり。主治医に確認を。"],
+["Na","m","ナトリウム","mg","体液のバランス、神経・筋肉の働き。日本人は摂りすぎ傾向。食塩相当量(g)=Na(mg)×2.54÷1000。","食塩,小さじ1,2340;カップ麺,1食,2200;しょうゆ,大さじ1,1030;みそ,大さじ1,880;梅干し,1個,870;塩鮭,1切,580;ロースハム,2枚,440;たくあん,30g,430;ソーセージ,2本,300;ちくわ,1本,213","目標は「上限」。% が100を超えないよう、汁物・漬物・加工肉に注意。"],
+["P","m","リン","mg","骨・歯の材料、エネルギー代謝(ATP)、細胞膜。多くの食品に含まれ不足は稀。","うなぎ,100g,300;ししゃも,3尾,258;鮭,100g,240;まいわし,100g,230;玄米ご飯,150g,195;プロセスチーズ,25g,183;豚レバー,50g,170;木綿豆腐,150g,165;鶏レバー,50g,150;納豆,50g,95","加工食品の添加物(無機リン)で過剰になりやすい。腎機能低下時は要相談。"],
+["Cu","m","銅","mg","鉄の利用を助けて造血を支え、コラーゲン形成や抗酸化酵素に関与。不足で貧血。","牛レバー,50g,2.6;牡蠣,75g,0.78;豚レバー,50g,0.5;カシューナッツ,25g,0.48;ココア,10g,0.38;たこ,100g,0.3;納豆,50g,0.29;アーモンド,25g,0.25;木綿豆腐,150g,0.23;ごま,10g,0.17","亜鉛サプリの長期高用量で欠乏しやすい。"],
+["Se","m","セレン","μg","抗酸化酵素(GPx)の成分、甲状腺ホルモンの代謝。過不足どちらも注意。","かれい,100g,110;まぐろ赤身,100g,77;さば,100g,70;たらこ,50g,65;ぶり,100g,57;かつお,100g,43;豚レバー,50g,33;鮭,100g,31;牛レバー,50g,25;卵,1個,22","サプリより食事から。耐容上限は成人男性で450μg/日。"],
+["I","m","ヨウ素","μg","甲状腺ホルモンの材料で、成長と代謝を調整。海藻に極端に偏って含まれる。","昆布(乾),5g,10000;ひじき(乾),5g,2250;まだら,100g,350;焼きのり,3g,63;牛乳,200ml,8;卵,1個,7","昆布だしを毎食など摂りすぎに注意(耐容上限3000μg/日)。"]
+].map(r=>({id:r[0],t:r[1],name:r[2],u:r[3],role:r[4],note:r[6],foods:r[5].split(";").map(s=>{const a=s.split(",");return{n:a[0],s:a[1],a:+a[2]}}).sort((x,y)=>y.a-x.a)}));
+// 1日の目安[男性,女性](成人30-49歳・食事摂取基準2020を参考。Na/Pは目標・目安)
+const R={A:[900,700],B1:[1.4,1.1],B2:[1.6,1.2],B6:[1.4,1.1],B12:[2.4,2.4],F:[240,240],Nc:[15,12],C:[100,100],D:[8.5,8.5],E:[6,5.5],K:[150,150],Ca:[750,650],Fe:[7.5,10.5],Zn:[11,8],Mg:[370,290],"K+":[2500,2000],Na:[2950,2360],P:[1000,800],Cu:[0.9,0.7],Se:[30,25],I:[130,130]};
+const P=[
+["+",["Fe","C"],"小松菜・ひじき ＋ 柑橘・パプリカ","ビタミンCが非ヘム鉄を吸収されやすい形に変える"],
+["+",["Fe"],"野菜・豆の鉄 ＋ 肉・魚","動物性たんぱく質が非ヘム鉄の吸収を助ける"],
+["-",["Fe"],"食事中・直後のお茶・コーヒー","タンニンが鉄と結合。飲むなら食後1時間あけて"],
+["-",["Fe","Ca"],"鉄 ＋ 大量のカルシウム(乳製品・サプリ)","同時摂取で鉄の吸収が下がる"],
+["-",["Fe","Zn"],"鉄サプリ ＋ 亜鉛サプリ(高用量)","吸収で競合する。食事からなら問題は少ない"],
+["-",["Zn","Cu"],"亜鉛サプリの長期高用量","銅の吸収を妨げ、銅欠乏(貧血)の原因になる"],
+["+",["Ca","D"],"牛乳・小魚 ＋ 鮭・きのこ・日光","ビタミンDが腸でのカルシウム吸収を促す"],
+["+",["Ca","K"],"カルシウム ＋ 納豆・青菜","ビタミンKが骨へのカルシウム沈着を助ける"],
+["-",["Ca"],"ほうれん草などシュウ酸の多い野菜","シュウ酸がカルシウムと結合し吸収されにくい"],
+["-",["Ca","Mg"],"カルシウムの過剰摂取","マグネシウムの吸収を妨げる。比は2:1前後が目安"],
+["-",["Ca","P"],"加工食品・清涼飲料の無機リン","リン過剰でカルシウムとのバランスが崩れ、骨に不利"],
+["+",["Mg","D"],"マグネシウム ＋ ビタミンD","ビタミンDの活性化にマグネシウムが必要"],
+["+",["A","D","E","K"],"脂溶性ビタミン ＋ 油・脂質","油と一緒だと吸収が大きく上がる(炒める・ドレッシング)"],
+["+",["A","E"],"ビタミンA ＋ ビタミンE","Eが抗酸化でAの酸化を防ぐ"],
+["+",["C","E"],"ビタミンC ＋ ビタミンE","Cが使用済みのEを再生し抗酸化力が持続"],
+["+",["Se","E"],"セレン ＋ ビタミンE","抗酸化作用を互いに高め合う"],
+["+",["B12","F"],"葉酸 ＋ ビタミンB12","協力して赤血球・DNAの合成を行う"],
+["+",["F","C"],"葉酸 ＋ ビタミンC","Cが葉酸の酸化・分解を防ぐ"],
+["+",["Nc"],"ナイアシン ＋ B1・B2・B6","ナイアシンの利用・合成に必要な補酵素。トリプトファンも原料"],
+["-",["Nc","F","B1"],"アルコールの多飲","ナイアシン・葉酸・B1の吸収低下と消費増加"],
+["+",["B1"],"豚肉・うなぎ ＋ ネギ・ニラ・にんにく","アリシンがB1と結合して吸収・持続性が高まる"],
+["-",["B1"],"生の貝・淡水魚(チアミナーゼ)","B1を分解する。加熱すれば失活する"],
+["+",["Zn"],"亜鉛 ＋ レモン・梅などクエン酸、動物性たんぱく質","吸収が促進される"],
+["-",["Zn","Fe","Ca","Mg"],"全粒穀物・豆類に多いフィチン酸","ミネラルと結合し吸収を阻害。浸水・発酵・加熱で軽減"],
+["-",["Zn"],"加工食品の添加物(ポリリン酸など)","亜鉛の吸収を妨げる"],
+["+",["K+","Na"],"塩分の多い食事 ＋ カリウム豊富な野菜・果物","カリウムがナトリウムの排出を促し血圧上昇を抑える"],
+["-",["Na"],"漬物・汁物・加工肉の重ね食べ","一食で1日の目標量に達しやすい。だしや酸味・香辛料で減塩"],
+["-",["K+"],"茹でこぼし・煮汁を捨てる調理","水溶性のため煮汁へ流出して量が減る"],
+["-",["I"],"昆布・ひじきの毎食摂取","ヨウ素の過剰は甲状腺機能に影響する。上限3000μg/日"],
+["-",["K"],"ワルファリン服用中の納豆","薬効を弱める。必ず医師に相談"]
+];
+// 名前,一食量,g,たんぱく質/100g,脂質/100g,kcal/100g
+const PR="鶏ささみ,2本,100,23.9,0.8,98;鶏むね肉,皮なし1/2枚,120,23.3,1.9,108;まぐろ赤身,刺身5切,80,26.4,1.4,115;かつお,刺身5切,80,25.8,0.5,108;たこ,ゆで1/2本,100,21.7,0.7,99;えび,5尾,80,21.6,0.6,97;ほたて貝柱,5個,100,16.9,0.3,82;いか,1/2杯,100,18.1,1.2,83;まだら,1切,100,17.6,0.2,77;かれい,1切,100,19.6,1.3,95;ツナ缶(水煮),1缶,70,16.0,0.7,71;卵白,2個分,60,10.1,0,44;卵,1個,50,12.3,10.3,142;カッテージチーズ,大さじ3,50,13.3,4.5,105;豚ヒレ肉,100g,100,22.2,3.7,130;豚もも肉,100g,100,21.9,3.6,128;鮭,1切,80,22.3,4.1,133;牛赤身もも,100g,100,21.9,6.2,148;納豆,1パック,45,16.5,10.0,190;木綿豆腐,1/2丁,150,7.0,4.2,73;高野豆腐,1個,17,49.4,33.2,529;鶏レバー,50g,50,18.9,3.1,111;牡蠣,5個,75,6.9,2.2,60;牛乳,コップ1杯,206,3.3,3.8,67".split(";").map(s=>{const a=s.split(",");const g=+a[2];return{n:a[0],l:a[1],g,p:+a[3]*g/100,f:+a[4]*g/100,k:+a[5]*g/100}}).map(o=>(o.e=o.p/o.k*100,o));
+// 100gあたり: 名前,たんぱく質,脂質,炭水化物,kcal
+const FD={};"鶏レバー,18.9,3.1,0.6,111;豚レバー,20.4,3.4,2.5,114;牛レバー,19.6,3.7,3.7,119;うなぎ,23.0,21.0,3.1,285;銀だら,13.6,18.6,0,232;あなご,17.3,9.3,0,161;豚ヒレ肉,22.2,3.7,0.3,130;豚もも肉,21.9,3.6,0.2,128;豚ロース肉,19.3,19.2,0.2,263;生ハム,24.0,18.4,0,243;たらこ,24.0,4.7,0.4,140;ぶり,21.4,17.6,0.3,257;さば,20.6,16.8,0.3,247;牛乳,3.3,3.8,4.8,67;卵,12.3,10.3,0.3,142;まぐろ赤身,26.4,1.4,0.1,115;かつお,25.8,0.5,0.1,108;鶏むね肉,23.3,1.9,0.1,108;鮭,22.3,4.1,0.1,133;鶏ささみ,23.9,0.8,0.1,98;さんま,18.1,25.6,0.1,318;しじみ,5.8,1.4,4.5,54;あさり,6.0,0.3,0.4,30;牡蠣,6.9,2.2,4.7,58;にしん,17.4,15.1,0.1,216;いくら,32.6,15.6,0.2,272;まいわし,19.2,9.2,0.2,169;紅鮭,22.5,4.5,0.1,138;しらす干し,23.1,1.6,0.1,113;牛赤身もも,21.9,6.2,0.4,148;塩鮭,22.4,9.7,0.1,199;ロースハム,16.5,13.9,1.3,196;ソーセージ,13.2,28.5,3.0,321;ちくわ,12.2,2.0,13.5,121;たこ,21.7,0.7,0.1,99;えび,21.6,0.6,0,97;ほたて貝柱,16.9,0.3,3.5,82;いか,18.1,1.2,0.2,83;まだら,17.6,0.2,0.1,77;かれい,19.6,1.3,0.1,95;ツナ缶(水煮),16.0,0.7,0.2,71;卵白,10.1,0,0.4,44;カッテージチーズ,13.3,4.5,1.9,105;明太子,21.0,3.3,3.0,126;にんじん,0.7,0.2,8.7,35;春菊,2.3,0.3,3.2,22;かぼちゃ,1.9,0.3,20.6,91;ほうれん草,2.2,0.4,3.1,20;ひまわりの種,20.1,56.3,17.2,612;グリーンピース,5.4,0.5,15.3,93;枝豆,11.7,6.2,8.8,125;玄米ご飯,2.8,1.0,35.6,152;アーモンド,19.6,51.8,19.7,598;納豆,16.5,10.0,12.1,190;バナナ,1.1,0.2,22.5,86;ピスタチオ,17.4,56.1,20.9,615;さつまいも,1.2,0.2,31.9,134;菜の花,4.1,0.4,6.0,33;モロヘイヤ,4.8,0.5,6.3,38;ブロッコリー,4.3,0.5,5.2,33;アスパラガス,2.6,0.2,3.9,22;いちご,0.9,0.1,8.5,34;落花生,25.4,47.5,18.8,585;芽キャベツ,5.7,0.1,9.9,52;赤ピーマン,1.0,0.2,7.2,30;黄ピーマン,0.8,0.2,5.3,27;柿,0.4,0.2,14.3,63;ゴールドキウイ,1.1,0.2,13.6,63;グリーンキウイ,1.0,0.1,13.5,53;ゴーヤ,1.0,0.1,3.9,15;きくらげ(乾),7.9,2.1,71.1,167;ひまわり油,0,100,0,921;アボカド,2.5,18.7,7.9,187;大根葉,2.2,0.1,3.9,23;小松菜,1.5,0.2,2.4,14;にら,1.7,0.3,4.0,21;キャベツ,1.3,0.2,5.2,23;厚揚げ,10.7,11.3,0.9,150;ししゃも,21.0,8.1,0.5,152;プロセスチーズ,22.7,26.0,1.3,339;木綿豆腐,7.0,4.2,1.5,73;ヨーグルト,3.6,3.0,4.9,62;煮干し,64.5,6.2,0.3,332;桜えび(素干し),64.9,1.2,0.1,312;高野豆腐,49.4,33.2,4.2,529;カシューナッツ,19.8,47.6,20.0,591;ごま,20.3,54.2,18.5,605;豆乳,3.6,2.0,3.1,44;切干大根,9.7,1.2,69.7,301;さといも,1.5,0.1,13.1,58;じゃがいも,1.6,0.1,17.6,76;食塩,0,0,0,0;カップ麺,10.9,18.6,58.0,436;しょうゆ,7.7,0,10.1,77;みそ,12.5,6.0,21.9,192;梅干し,0.9,0.2,10.5,33;たくあん,0.7,0.1,23.6,98;ココア,18.5,21.6,42.4,271;ひじき(乾),9.2,3.2,58.4,149;昆布(乾),5.1,1.0,56.5,170;焼きのり,41.4,3.7,44.3,297".split(";").forEach(s=>{const a=s.split(",");FD[a[0]]={p:+a[1],f:+a[2],c:+a[3],k:+a[4]}});
+const GM={卵:50,ししゃも:60,高野豆腐:17,食塩:6,しょうゆ:18,みそ:18,ひまわり油:12,バナナ:100,アボカド:70,カップ麺:80,梅干し:10,塩鮭:80,ロースハム:40,ソーセージ:40,ちくわ:30};
+PR.forEach(o=>{const d=FD[o.n];o.c=d?d.c*o.g/100:0});
+const mac=(n,s)=>{const d=FD[n];if(!d)return null;const m=s.match(/(\d+(?:\.\d+)?)\s*(g|ml)/);const g=m?+m[1]*(m[2]==="ml"?1.03:1):GM[n];return g?{g,p:d.p*g/100,f:d.f*g/100,c:d.c*g/100,k:d.k*g/100}:null};
+const macLine=m=>`<div class="mac"><b>${Math.round(m.k)}kcal</b> ・ P <b>${f1(m.p)}</b> ・ F <b>${f1(m.f)}</b> ・ C <b>${f1(m.c)}</b></div>`;
+const pfcBar=m=>{const t=4*m.p+9*m.f+4*m.c;if(!t)return"";const a=4*m.p/t*100,b=9*m.f/t*100,c=100-a-b;return`<div class="mc"><i class="a1" style="width:${a}%"></i><i class="a2" style="width:${b}%"></i><i class="a3" style="width:${c}%"></i></div><div class="mac">カロリー比 P ${Math.round(a)}% / F ${Math.round(b)}% / C ${Math.round(c)}%</div>`};
+const PRm={};PR.forEach(o=>PRm[o.n]=o);
+const ls=k=>{try{return localStorage.getItem(k)}catch(e){return null}},ss=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let fav=new Set(JSON.parse(ls("nn_fav")||"[]")),sex=ls("nn_sex")||"m",tab="n",cat="all",psort="p",plow=true,kcat="all",hist=(()=>{try{return JSON.parse(ls("nn_hist")||"{}")}catch(e){return{}}})(),open=new Set();
+let focus=null;
+// [絵文字,ラベル,[[栄養素id,理由],...]]
+const SY=[
+["😴","疲れやすい・だるい",[["Fe","鉄不足の貧血で全身の酸素が足りず、だるさの代表的な原因に"],["B1","糖質をエネルギーに変える働き。不足すると疲れが抜けにくい"],["B12","赤血球と神経を維持。不足で倦怠感やしびれ"],["Mg","エネルギー産生の酵素に必要。ストレスや飲酒で消耗しやすい"],["Nc","エネルギー産生の補酵素の材料"]]],
+["😵","立ちくらみ・貧血ぎみ",[["Fe","ヘモグロビンの材料。女性は特に不足しやすい"],["B12","赤血球の成熟に必要"],["F","B12と協力して赤血球をつくる"],["Cu","鉄の利用を助ける。不足すると貧血に"],["C","植物性の鉄(非ヘム鉄)の吸収を高める"]]],
+["👄","口内炎・口角炎",[["B2","粘膜の再生に必須。不足で口角炎・口内炎が出やすい"],["B6","たんぱく質代謝と皮膚・粘膜の維持"],["Fe","不足すると粘膜が弱くなり、口角炎・舌炎に"],["Zn","粘膜・皮膚の修復に必要"]]],
+["🧴","肌荒れ・ニキビ",[["B2","皮脂分泌と皮膚の代謝を調整"],["B6","皮膚の代謝とホルモンバランスに関与"],["A","皮膚・粘膜のターンオーバーを整える"],["C","コラーゲン合成と抗酸化"],["Zn","皮膚の修復・炎症の抑制"],["E","抗酸化で肌の酸化ダメージを軽減"]]],
+["💇","抜け毛・髪のパサつき",[["Zn","髪や爪の主成分ケラチンの合成に必要"],["Fe","不足すると毛根への酸素供給が減る"],["B2","髪や皮膚の代謝を助ける"],["C","コラーゲン合成と鉄の吸収を助ける"]]],
+["🤧","風邪をひきやすい",[["C","免疫細胞の働きを支える"],["A","のど・鼻の粘膜バリアを保つ"],["D","免疫の調整。冬に不足しやすい"],["Zn","免疫細胞の増殖に必要"],["Se","抗酸化酵素で免疫を支える"]]],
+["👁","目の疲れ・乾き",[["A","角膜・網膜の健康。暗い所で見えにくい時にも"],["B2","目の粘膜・角膜の代謝を助ける"],["C","水晶体の抗酸化"],["E","目の酸化ダメージを防ぐ"]]],
+["🦵","足がつる・こむら返り",[["Mg","筋肉の収縮・弛緩の調整。不足でけいれんしやすい"],["Ca","筋肉の収縮に必要"],["K+","筋肉・神経の働き。汗や利尿で不足しやすい"]]],
+["💧","むくみ",[["K+","余分なナトリウムの排出を促す"],["Na","摂りすぎると水分を溜め込む。減らすのが基本"],["Mg","水分バランスと筋肉のポンプ作用"],["B6","水分バランスの調整に関与"]]],
+["🦴","骨・歯が心配",[["Ca","骨・歯の材料"],["D","カルシウムの吸収を促進"],["K","骨へのカルシウム定着を助ける"],["Mg","骨の構成成分。ビタミンDの活性化にも必要"],["P","骨の材料だが、加工食品からの摂りすぎに注意"]]],
+["😤","イライラ・寝つきが悪い",[["Mg","神経の興奮を鎮める。ストレスで消耗しやすい"],["Ca","神経伝達の安定"],["B6","セロトニンなど神経伝達物質の合成"],["Nc","神経の健康維持"]]],
+["👅","味がわかりにくい",[["Zn","味蕾の細胞の再生に必要。不足で味覚障害"],["Fe","不足すると舌の粘膜が萎縮"],["Cu","亜鉛とのバランスで味覚に関与"]]],
+["❤️","血圧が気になる",[["K+","ナトリウムの排出を促し血圧を下げる"],["Na","摂りすぎは血圧上昇。減塩が基本"],["Mg","血管の緊張を和らげる"],["Ca","血圧の調節に関与"]]],
+["🩹","傷が治りにくい",[["C","コラーゲン合成"],["Zn","細胞の再生・修復"],["A","皮膚・粘膜の再生"],["Fe","酸素を組織に運ぶ"]]],
+["🥶","冷え症",[["Fe","貧血は冷えの原因に"],["E","末梢の血流を保つ"],["Nc","血行・エネルギー代謝を助ける"],["B12","赤血球・神経の維持"]]],
+["🤕","頭痛・肩こり",[["Mg","片頭痛の予防に関する研究がある。筋肉の緊張も和らげる"],["B2","片頭痛の予防に関する研究がある"],["Ca","神経・筋肉の働き"]]],
+["🧠","集中力が続かない",[["Fe","脳への酸素供給"],["B1","脳のエネルギー源(ブドウ糖)の代謝"],["B12","神経の維持"],["Mg","神経・エネルギー代謝"]]],
+["🤰","妊娠前・妊娠中",[["F","胎児の神経管閉鎖障害の予防"],["Fe","妊娠中は需要が増え貧血になりやすい"],["Ca","胎児の骨形成と母体の骨を守る"],["D","カルシウム吸収と骨の形成"],["B12","葉酸とともに造血に関与"]]]
+];
+const CR=[
+["🍰","甘いものが食べたい",[["Mg","ストレスで消耗し、甘いものやカカオを欲しやすいといわれる"],["B1","糖質の代謝に必要。疲れている時は糖質を求めやすい"],["Zn","味覚と食欲の調整に関与"]]],
+["🍫","チョコレートが食べたい",[["Mg","カカオはマグネシウムが豊富。不足時に欲しくなるといわれる"],["Cu","カカオに含まれる銅"],["Fe","カカオに含まれる鉄。貧血ぎみの時にも"]]],
+["🍟","脂っこいものが食べたい",[["D","脂溶性ビタミンが不足すると脂質を求めるといわれる"],["A","同上。油と一緒に摂ると吸収が上がる"],["E","同上"],["K","同上"]]],
+["🧂","しょっぱいものが食べたい",[["Na","大量の汗をかいた後は不足することがある(普段は摂りすぎが多い)"],["K+","汗や利尿で失われやすい"],["Mg","汗とともに失われる"]]],
+["🧊","氷をかじりたい",[["Fe","氷食症は鉄欠乏性貧血のサインとして知られる。早めに受診を"]]],
+["🥩","肉が食べたい",[["Fe","赤身肉は鉄が豊富。貧血ぎみで欲しくなることがある"],["Zn","肉は亜鉛の主要な供給源"],["B12","動物性食品にしかない"],["B6","たんぱく質の代謝に必要"]]],
+["🧀","チーズ・乳製品が食べたい",[["Ca","乳製品はカルシウム源"],["B2","乳製品に多い"],["D","カルシウム吸収を支える"]]],
+["🥜","ナッツ・種が食べたい",[["Mg","ナッツ・種はマグネシウムが豊富"],["Zn","種実類に含まれる"],["E","ナッツはビタミンEが豊富"],["Cu","ナッツ・カカオに多い"]]],
+["🍞","パン・麺・ご飯が食べたい",[["B1","糖質の代謝にB1が必要。疲れている時に欲しやすい"],["Mg","糖代謝に関与"],["B6","エネルギー代謝を助ける"]]],
+["🍋","酸っぱいものが食べたい",[["C","柑橘・梅などはビタミンCが豊富。疲れや風邪ぎみの時にも"]]]
+];
+const CRN="食欲は睡眠不足・ストレス・血糖の乱高下・生理周期・習慣にも大きく左右されます。栄養不足と断定できるものではなく、一般に言われる傾向を含む目安です。";
+const TABS=[["n","🧪","栄養素"],["c","💬","お悩み"],["f","🍽","食材"],["k","🍱","カロリー"],["p","💪","たんぱく質"],["s","★","保存"]];
+const KC=[["all","すべて"],["r","料理・惣菜"],["m","肉"],["s","魚介"],["e","卵・乳"],["v","野菜"],["k","きのこ・海藻"],["f","果物"],["g","ごはん・パン・麺"],["b","豆・ナッツ"],["i","いも"],["p","加工品・缶詰"],["c","調味料・油"],["d","飲料・お菓子"],["u","マイ食品"]];
+const $=id=>document.getElementById(id),qEl=$("q");
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const hl=(s,q)=>q?esc(s).split(esc(q)).join('<span class="hit">'+esc(q)+"</span>"):esc(s);
+const f1=x=>x>=100?Math.round(x):x>=10?x.toFixed(1):x.toFixed(1);
+const pct=(id,a)=>a/R[id][sex==="m"?0:1]*100;
+const pcTag=(id,a)=>{const p=pct(id,a);return`<span class="pc ${id==="Na"&&p>=50?"over":""}">${p>=1000?"999%+":Math.round(p)+"%"}</span>`};
+const star=k=>`<button class="st ${fav.has(k)?"on":""}" data-k="${k}" aria-label="お気に入り">★</button>`;
+const IG=n=>`<span class="igl" style="width:${n+6}px;height:${n+6}px"><svg viewBox="0 0 24 24" width="${n}" height="${n}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>`;
+const igBtn=w=>{const t=w.replace(/[(（].*?[)）]/g,"").replace(/[\s・\/]/g,"");return`<a class="ig" href="https://www.instagram.com/explore/tags/${encodeURIComponent(t)}/" target="_blank" rel="noopener noreferrer">${IG(20)}<span>Instagramで「#${t}」を探す</span></a>`};
+const igI=w=>{const t=w.replace(/[(（].*?[)）]/g,"").replace(/[\s・\/]/g,"");return`<a class="igi" href="https://www.instagram.com/explore/tags/${encodeURIComponent(t)}/" target="_blank" rel="noopener noreferrer" title="Instagramで#${t}を探す">${IG(14)}レシピ</a>`};
+function head(){
+$("tabs").innerHTML=TABS.map(t=>`<button class="${t[0]===tab?"on":""}" data-t="${t[0]}"><i>${t[1]}</i>${t[2]}</button>`).join("");
+$("sex").innerHTML=[["m","男性"],["f","女性"]].map(s=>`<button class="${s[0]===sex?"on":""}" data-s="${s[0]}">${s[1]}</button>`).join("");
+qEl.placeholder={n:"栄養素・食材・効果で検索(例: 鉄、貧血)",f:"食材名で検索(例: 納豆、レバー)",p:"食材名で絞り込み",s:"お気に入りを検索",c:"お悩みを検索(例: 疲れ、甘い)",k:"食材名で検索(例: 鶏もも、食パン、牛乳)"}[tab];
+const ch={n:[["all","すべて"],["v","ビタミン"],["m","ミネラル"]],k:KC,p:[["p","たんぱく質が多い順"],["e","効率順"],["f","脂質が少ない順"],["low","脂質5g以下のみ"]]}[tab]||[];if(tab==="n"&&focus)ch.length=0;
+$("chips").innerHTML=ch.map(c=>{const on=tab==="n"?cat===c[0]:tab==="k"?kcat===c[0]:c[0]==="low"?plow:psort===c[0];return`<button class="chip ${on?"on":""}" data-c="${c[0]}">${c[1]}</button>`}).join("");
+}
+$("tabs").onclick=e=>{const b=e.target.closest("button");if(b){focus=null;tab=b.dataset.t;qEl.value="";head();render();scrollTo(0,0)}};
+$("sex").onclick=e=>{const b=e.target.closest("button");if(b){sex=b.dataset.s;ss("nn_sex",sex);head();render()}};
+$("chips").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;const c=b.dataset.c;if(tab==="n")cat=c;else if(tab==="k")kcat=c;else if(c==="low")plow=!plow;else psort=c;head();render()};
+function renderN(q,fo){
+const ql=q.toLowerCase();
+const rows=N.filter(n=>(fo?fav.has("n:"+n.id):focus?focus.ids.includes(n.id):(cat==="all"||n.t===cat))&&(!q||(n.name+n.role+n.note+n.foods.map(f=>f.n).join()+P.filter(p=>p[1].includes(n.id)).map(p=>p[2]+p[3]).join()).toLowerCase().includes(ql)));
+if(focus&&!fo)rows.sort((a,b)=>focus.ids.indexOf(a.id)-focus.ids.indexOf(b.id));
+if(!rows.length)return fo?"":'<div class="empty">該当する栄養素がありません</div>';
+return rows.map(n=>{
+const k="n:"+n.id,isO=open.has(k)||(q&&rows.length<=3),mx=n.foods[0].a,ps=P.filter(p=>p[1].includes(n.id)),fh=q&&n.foods.some(f=>f.n.toLowerCase().includes(ql)),r=R[n.id][sex==="m"?0:1];
+return`<div class="card ${isO?"open":""}" data-id="${k}"><div class="hd"><span class="tag ${n.t}">${n.t==="v"?"ビタミン":"ミネラル"}</span><span class="nm">${hl(n.name,q)}</span>${star(k)}<span class="arr">${isO?"▲":"▼"}</span></div>
+<div class="sm">${focus&&!fo?"💡 "+esc(focus.why[n.id]||""):hl(n.role.split("。")[0],q)+"。"}${fh?" 🍴食材がヒット":""}</div>
+<div class="bd"><h3>役割・効果</h3><div>${hl(n.role,q)}</div>
+<div class="rg"><span>1日の${n.id==="Na"?"目標(上限)":"目安"}(${sex==="m"?"男性":"女性"}・成人)</span><b>${r}${n.u}</b></div>
+<h3>多く含む食材 TOP${n.foods.length}(一食分・${n.u}・目安に対する割合)</h3>
+${n.foods.map((f,i)=>`<div class="f"><div class="r"><span>${i+1}. ${hl(f.n,q)} <small>${f.s}</small>${igI(f.n+"レシピ")}</span><span><b>${f.a}</b>${pcTag(n.id,f.a)}</span></div>${(m=>m?macLine(m):"")(mac(f.n,f.s))}<div class="bar"><i style="width:${f.a/mx*100}%"></i></div></div>`).join("")}
+${igBtn(({Fe:"鉄分",Na:"減塩"})[n.id]?({Fe:"鉄分",Na:"減塩"})[n.id]+"レシピ":n.name+"レシピ")}<h3>食べ合わせ</h3>
+${ps.map(p=>`<div class="p ${p[0]==="+"?"g":"b"}"><b>${p[0]==="+"?"◎ 促進":"✕ 阻害・注意"}</b>${hl(p[2],q)}<br><span style="color:var(--sub)">${hl(p[3],q)}</span></div>`).join("")||'<div class="note">特記事項なし</div>'}
+<div class="note">💡 ${hl(n.note,q)}</div></div></div>`}).join("");
+}
+function renderF(q,fo){
+const m={};
+N.forEach(n=>n.foods.forEach((f,i)=>{(m[f.n]=m[f.n]||[]).push({n,i,f})}));
+const list=Object.entries(m).filter(([k])=>(!fo||fav.has("f:"+k))&&(!q||k.toLowerCase().includes(q.toLowerCase()))).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0],"ja"));
+if(!list.length)return fo?"":'<div class="empty">該当する食材がありません</div>';
+return(q||fo?"":'<div class="note" style="margin:8px 4px">TOP10入りする栄養素が多い順。タップで詳細</div>')+list.map(([k,v])=>{
+const key="f:"+k,isO=open.has(key)||(q&&list.length<=3),pr=PRm[k];
+v.sort((a,b)=>a.i-b.i);
+return`<div class="card ${isO?"open":""}" data-id="${key}"><div class="hd"><span class="tag">${v.length}種</span><span class="nm">${hl(k,q)}</span>${star(key)}<span class="arr">${isO?"▲":"▼"}</span></div>
+<div class="sm">${pr?`💪 たんぱく質 ${f1(pr.p)}g(${pr.l}) ・ `:""}${v.slice(0,4).map(x=>x.n.name).join("・")}${v.length>4?" ほか":""}</div>
+<div class="bd">${(m=>m?`<div class="prl">一食量(${pr?pr.l:v[0].f.s}・${Math.round(m.g)}g)${macLine(m)}${pfcBar(m)}</div>`:"")(pr?{g:pr.g,p:pr.p,f:pr.f,c:pr.c,k:pr.k}:mac(k,v[0].f.s))}
+${igBtn(k+"レシピ")}<h3>ランクイン(一食量あたり・1日目安に対する割合)</h3>
+${v.map(x=>`<div class="rk"><span><span class="tag ${x.n.t}">${x.i+1}位</span> ${x.n.name}</span><span>${x.f.a}${x.n.u}${pcTag(x.n.id,x.f.a)} <small style="color:var(--sub)">/${x.f.s}</small></span></div>`).join("")}</div></div>`}).join("");
+}
+function renderP(q,fo){
+const l=PR.filter(f=>(fo?fav.has("p:"+f.n):(!plow||f.f<=5))&&(!q||f.n.includes(q)));
+l.sort((a,b)=>psort==="f"?a.f-b.f||b.p-a.p:b[psort]-a[psort]);
+if(!l.length)return fo?"":'<div class="empty">該当する食材がありません</div>';
+const mx=Math.max(...l.map(f=>f.p));
+return(fo?"":'<div class="note" style="margin:8px 4px">一食量あたり。効率=100kcalあたりのたんぱく質(g)</div>')+l.map((f,i)=>{const k="p:"+f.n;return`<div class="card pro" data-id="${k}"><div class="t"><span class="nm">${fo?"":i+1+". "}${hl(f.n,q)}</span><span class="big">${f1(f.p)}<small>g</small></span>${star(k)}</div><div class="bar"><i style="width:${f.p/mx*100}%"></i></div><div class="m2"><span>${f.l}(${f.g}g)</span><span><b>${Math.round(f.k)}</b>kcal</span><span>効率 <b>${f.e.toFixed(1)}</b></span></div><div class="mac" style="margin-top:6px">P <b>${f1(f.p)}</b> ・ F <b>${f1(f.f)}</b> ・ C <b>${f1(f.c)}</b></div>${pfcBar(f)}${igBtn(f.n+"レシピ")}</div>`}).join("");
+}
+function banner(){return`<div class="fb"><button data-b="1">← 戻る</button><span style="flex:1">💬 ${esc(focus.label)} の栄養素</span><button data-x="1">解除</button></div>${focus.note?`<div class="fn">${esc(focus.note)}</div>`:""}`}
+function renderC(q){
+const sec=(t,a,k)=>{const l=a.map((it,i)=>[it,i]).filter(([it])=>!q||(it[1]+it[2].map(x=>x[1]).join()).includes(q));return l.length?`<div class="sec">${t}</div><div class="cg" style="margin-top:8px">${l.map(([it,i])=>`<button class="cb" data-k="${k}" data-i="${i}"><i>${it[0]}</i>${esc(it[1])}</button>`).join("")}</div>`:""};
+return'<div class="note" style="margin:8px 4px 0">気になる項目をタップすると、関係する栄養素のページに移動します。</div>'+(sec("体の不調から探す",SY,"s")+sec("食べたくなるものから探す",CR,"c")||'<div class="empty">該当する項目がありません</div>')+'<div class="note">※ 不調が続く・強い場合は、自己判断せず医療機関を受診してください。サプリの過剰摂取にも注意が必要です。</div>'}
+// 名前,カテゴリ,一食量ラベル,g[,P,F,C,kcal(100gあたり)] ※省略時は上のFDを参照
+const SMD={},SML=[];"鶏ささみ,m,1本,50;鶏むね肉,m,1/2枚(皮なし),120;鶏もも肉(皮つき),m,1枚,250,16.6,14.2,0,204;鶏ひき肉,m,100g,100,17.5,12.0,0,186;手羽先,m,1本,40,17.5,14.6,0,211;豚ヒレ肉,m,100g,100;豚もも肉,m,100g,100;豚ロース肉,m,1枚,100;豚バラ肉,m,3枚,60,14.2,34.6,0.1,386;豚ひき肉,m,100g,100,17.7,17.2,0.1,236;牛赤身もも,m,100g,100;牛バラ肉,m,100g,100,14.4,32.9,0.3,371;合いびき肉,m,100g,100,17.4,21.1,0.3,259;鶏レバー,m,50g,50;豚レバー,m,50g,50;鮭,s,1切,80;塩鮭,s,1切,80;まぐろ赤身,s,刺身5切,80;かつお,s,刺身5切,80;ぶり,s,1切,100;さば,s,1切,100;さんま,s,1尾,100;あじ,s,1尾,60,19.7,4.5,0.1,121;まいわし,s,1尾,60;ししゃも,s,3尾,60;えび,s,5尾,80;いか,s,1/2杯,100;たこ,s,ゆで100g,100;ほたて貝柱,s,5個,100;あさり,s,50g,50;牡蠣,s,5個,75;たらこ,s,1/2腹,50;明太子,s,1/2腹,50;いくら,s,大さじ1,15;しらす干し,s,20g,20;卵,e,1個,50;卵白,e,2個分,60;牛乳,e,200ml,206;ヨーグルト,e,100g,100;プロセスチーズ,e,1個(6P),18;カッテージチーズ,e,大さじ3,50;キャベツ,v,2枚,100;にんじん,v,1/2本,75;玉ねぎ,v,1/2個,100,1.0,0.1,8.4,33;レタス,v,2枚,60,0.6,0.1,2.8,12;きゅうり,v,1本,100,0.7,0.1,3.0,13;トマト,v,1個,150,0.7,0.1,4.7,19;ミニトマト,v,5個,50,1.1,0.1,7.2,30;なす,v,1本,80,1.1,0.1,5.1,22;ピーマン,v,2個,60,0.9,0.2,5.1,22;大根,v,100g,100,0.5,0.1,4.1,18;白菜,v,1枚,100,0.8,0.1,3.2,14;長ねぎ,v,1/2本,50,1.4,0.1,8.3,35;もやし,v,1/2袋,100,1.7,0.1,2.6,15;ごぼう,v,1/3本,60,1.8,0.1,15.4,58;れんこん,v,1節,100,1.9,0.1,15.5,66;ズッキーニ,v,1/2本,100,1.3,0.1,2.8,14;とうもろこし,v,1/2本,80,3.6,1.7,16.8,92;ほうれん草,v,1/3束,70;小松菜,v,1/3束,70;ブロッコリー,v,1/4株,70;アスパラガス,v,3本,70;かぼちゃ,v,1/8個,80;にら,v,1/2束,50;枝豆,v,さやなし,80;春菊,v,1/3束,70;菜の花,v,1/3束,70;芽キャベツ,v,5個,70;赤ピーマン,v,1/2個,50;ゴーヤ,v,1/3本,70;切干大根,v,20g,20;しいたけ,k,2個,30,3.0,0.4,6.4,25;えのき,k,1/2袋,100,2.7,0.2,7.6,34;しめじ,k,1/2パック,50,2.7,0.5,4.8,26;まいたけ,k,1/2パック,50,2.0,0.5,4.4,22;きくらげ(乾),k,2g,2;焼きのり,k,全形1枚,3;ひじき(乾),k,5g,5;昆布(乾),k,5g,5;バナナ,f,1本,100;りんご,f,1/2個,150,0.1,0.2,15.5,61;みかん,f,1個,80,0.7,0.1,12.0,49;オレンジ,f,1個,150,0.9,0.1,11.8,46;グレープフルーツ,f,1/2個,150,0.9,0.1,9.6,38;いちご,f,5粒,75;ぶどう,f,10粒,100,0.4,0.1,15.7,59;もも,f,1個,150,0.6,0.1,8.9,38;梨,f,1/2個,150,0.3,0.1,10.4,43;柿,f,1個,150;ゴールドキウイ,f,1個,100;スイカ,f,1切,150,0.6,0.1,9.5,37;パイナップル,f,1/8個,100,0.6,0.1,13.7,53;アボカド,f,1/2個,70;ごはん(白米),g,茶碗1杯,150,2.5,0.3,37.1,156;玄米ご飯,g,茶碗1杯,150;食パン,g,6枚切1枚,60,9.0,4.2,46.7,248;ロールパン,g,1個,30,10.1,9.0,48.6,316;クロワッサン,g,1個,40,7.9,26.8,43.9,448;もち,g,1個,50,4.0,0.8,50.3,223;うどん(ゆで),g,1玉,200,2.6,0.4,21.6,95;そば(ゆで),g,1玉,170,4.8,1.0,26.0,132;スパゲッティ(ゆで),g,1人前,240,5.8,0.9,32.2,150;中華麺(ゆで),g,1玉,170,4.9,0.6,29.2,149;オートミール,g,30g,30,13.7,5.7,69.1,350;コーンフレーク,g,40g,40,7.8,1.7,83.6,380;納豆,b,1パック,45;木綿豆腐,b,1/2丁,150;絹ごし豆腐,b,1/2丁,150,5.3,3.5,2.0,56;厚揚げ,b,1/2枚,100;油揚げ,b,1枚,30,18.6,33.1,0.4,375;高野豆腐,b,1個,17;豆乳,b,200ml,206;アーモンド,b,25g,25;くるみ,b,25g,25,14.6,68.8,11.7,713;カシューナッツ,b,25g,25;落花生,b,25g,25;ごま,b,大さじ1,9;ひまわりの種,b,20g,20;ピスタチオ,b,30g,30;じゃがいも,i,1個,130;さつまいも,i,1/2本,100;さといも,i,2個,100;こんにゃく,i,1/2枚,125,0.1,0.1,2.3,5;ベーコン,p,1枚,20,12.9,39.1,0.3,405;生ハム,p,3枚,30;ロースハム,p,2枚,40;ソーセージ,p,2本,40;ちくわ,p,1本,30;かまぼこ,p,2切,30,12.0,0.9,9.7,95;ツナ缶(水煮),p,1缶,70;さば水煮缶,p,1缶,150,20.9,10.7,0.2,190;梅干し,p,1個,10;たくあん,p,30g,30;カップ麺,p,1食,80;しょうゆ,c,大さじ1,18;みそ,c,大さじ1,18;食塩,c,小さじ1,6;砂糖,c,大さじ1,9,0,0,99.2,384;みりん,c,大さじ1,18,0.3,0,43.2,241;酢,c,大さじ1,15,0.1,0,2.4,25;ケチャップ,c,大さじ1,15,1.6,0.1,27.4,119;ウスターソース,c,大さじ1,18,0.8,0,26.8,117;マヨネーズ,c,大さじ1,12,1.5,75.3,0.6,703;オリーブ油,c,大さじ1,12,0,100,0,921;ごま油,c,大さじ1,12,0,100,0,921;ひまわり油,c,大さじ1,12;バター,c,大さじ1,12,0.6,81.0,0.2,745;はちみつ,c,大さじ1,21,0.2,0,79.7,329;ココア,d,大さじ1,6;オレンジジュース,d,200ml,210,0.8,0.1,10.7,42;コーラ,d,350ml缶,360,0,0,11.4,46;ビール,d,350ml缶,360,0.3,0,3.1,39;赤ワイン,d,グラス1杯,120,0.2,0,1.5,73;日本酒,d,1合,180,0.4,0,3.6,109;コーヒー(ブラック),d,1杯,150,0.2,0,0.7,4;ミルクチョコレート,d,1/2枚,25,5.8,34.1,51.9,550;ポテトチップス,d,1袋,60,4.7,35.2,54.7,554;アイスクリーム,d,1個,100,3.5,12.0,22.4,205;せんべい,d,2枚,30,6.2,0.9,83.9,373".split(";").forEach(s=>{const a=s.split(",");const d=a.length>4?{p:+a[4],f:+a[5],c:+a[6],k:+a[7]}:FD[a[0]];if(!d)return;const o={n:a[0],t:a[1],l:a[2],g:+a[3],p:d.p,f:d.f,c:d.c,k:d.k};SMD[o.n]=o;SML.push(o)});
+// 料理・惣菜(一人前あたり): 名前,r,ラベル,g,P,F,C ※kcalはP/F/Cから計算
+"醤油ラーメン,r,1杯,550,20,13,66;味噌ラーメン,r,1杯,600,22,17,66;とんこつラーメン,r,1杯,550,24,22,60;カレーライス,r,1皿,400,17,22,105;牛丼(並),r,1杯,350,20,22,90;親子丼,r,1杯,450,28,14,100;カツ丼,r,1杯,500,32,28,105;天丼,r,1杯,450,20,22,100;鮭おにぎり,r,1個,110,4.5,1,38;梅おにぎり,r,1個,100,2.5,0.4,36;ツナマヨおにぎり,r,1個,110,4.5,6,38;チャーハン,r,1皿,300,14,24,85;オムライス,r,1皿,400,22,28,85;握り寿司(8貫),r,8貫,250,25,5,70;ビビンバ,r,1杯,400,18,16,90;ざるそば,r,1枚,300,12,2,62;かけうどん,r,1杯,450,10,1.5,56;きつねうどん,r,1杯,500,13,8,66;ミートソーススパゲッティ,r,1皿,350,20,17,84;ペペロンチーノ,r,1皿,280,12,17,78;カルボナーラ,r,1皿,330,24,36,80;ナポリタン,r,1皿,350,15,17,85;焼きそば,r,1皿,300,13,18,75;冷やし中華,r,1人前,400,20,12,70;カレーパン,r,1個,125,5.5,22,32;ハンバーガー,r,1個,120,14,12,31;ピザ,r,2切,160,14,12,42;ハムたまごサンド,r,1パック,150,14,16,36;フライドポテト,r,1人前,100,3.5,16,33;唐揚げ,r,3個,100,17,18,12;とんかつ,r,1枚,140,20,30,16;鶏の照り焼き,r,1人前,150,25,15,8;豚の生姜焼き,r,1人前,150,24,22,8;ハンバーグ,r,1個,150,20,18,12;餃子(焼き),r,5個,125,9,12,22;春巻き,r,1本,60,3,8,11;コロッケ,r,1個,80,4,11,18;エビフライ,r,2尾,80,9,12,11;肉じゃが,r,1人前,200,10,6,28;筑前煮,r,1人前,150,9,5,14;卵焼き,r,2切れ,80,7,7,3;オムレツ,r,1個,120,13,16,1;麻婆豆腐,r,1人前,250,18,17,8;回鍋肉,r,1人前,200,15,24,10;酢豚,r,1人前,250,16,14,28;グラタン,r,1皿,300,16,24,38;シチュー,r,1皿,250,12,18,22;味噌汁,r,1杯,200,4,2,5;豚汁,r,1杯,250,7,6,10;ポテトサラダ,r,1人前,100,2,8,14;野菜サラダ(ドレなし),r,1皿,100,1.5,0.3,5;シーザーサラダ,r,1皿,150,6,14,8;サラダチキン,r,1袋,115,25,1.5,0.5;ショートケーキ,r,1切,100,5,17,38;シュークリーム,r,1個,90,5,13,21;どら焼き,r,1個,80,5,1.5,46;大福,r,1個,80,3,0.5,38;プリン,r,1個,90,4.5,4,14;カステラ,r,1切,50,2,2,32".split(";").forEach(s=>{const a=s.split(","),g=+a[3],P=+a[4],F=+a[5],C=+a[6],r=100/g,o={n:a[0],t:"r",l:a[2],g,p:P*r,f:F*r,c:C*r,k:(4*P+9*F+4*C)*r};SMD[o.n]=o;SML.push(o)});
+let CU=(()=>{try{return JSON.parse(ls("nn_cu")||"[]")}catch(e){return[]}})(),draft={},adding=false,SP=null;
+const regC=o=>{const old=SMD[o.n];if(old)SML.splice(SML.indexOf(old),1);SMD[o.n]=o;SML.push(o)};
+CU.forEach(regC);
+const saveC=()=>ss("nn_cu",JSON.stringify(CU));
+const gramOf=(n,s)=>{const m=s.match(/(\d+(?:\.\d+)?)\s*(g|ml)/);return m?+m[1]*(m[2]==="ml"?1.03:1):GM[n]};
+const NM={},NID={};N.forEach(n=>{NID[n.id]=n;n.foods.forEach(f=>{const g=gramOf(f.n,f.s);if(g)(NM[f.n]=NM[f.n]||[]).push({id:n.id,r:f.a/g*100})})});
+const fmtA=x=>x>=100?String(Math.round(x)):x>=10?x.toFixed(1):String(+x.toPrecision(2));
+const nutRow=(id,v)=>`<div class="rk"><span><span class="tag ${NID[id].t}">${NID[id].t==="v"?"V":"M"}</span> ${NID[id].name}</span><span>${fmtA(v)}${NID[id].u}${pcTag(id,v)}</span></div>`;
+const nutHtml=(n,g)=>{const a=NM[n];if(!a)return"";return'<h3>ビタミン・ミネラル(この食材が上位に入る栄養素)</h3>'+a.map(x=>[x.id,x.r*g/100]).sort((x,y)=>pct(y[0],y[1])-pct(x[0],x[1])).map(x=>nutRow(x[0],x[1])).join("")+'<div class="note">※ 栄養素ランキングにデータがあるものだけを表示しています。載っていない栄養素は0ではなく不明です。</div>'};
+let L=(()=>{try{return JSON.parse(ls("nn_list")||"[]").filter(x=>SMD[x.n])}catch(e){return[]}})();
+const saveL=()=>ss("nn_list",JSON.stringify(L));
+const calcL=()=>{const T={k:0,p:0,f:0,c:0,nut:{}};L.forEach(x=>{const o=SMD[x.n],r=x.g/100;T.k+=o.k*r;T.p+=o.p*r;T.f+=o.f*r;T.c+=o.c*r;(NM[x.n]||[]).forEach(a=>{T.nut[a.id]=(T.nut[a.id]||0)+a.r*r})});return T};
+const renderLP=()=>{const b=$("lp");if(!L.length){b.hidden=true;return}b.hidden=false;b.innerHTML=`🧮 計算リスト ${L.length}品 ・ <b>${Math.round(calcL().k)}</b>kcal`};
+const addL=(n,g)=>{const x=L.find(i=>i.n===n);if(x)x.g+=g;else L.push({n,g});saveL();renderLP()};
+const totalsHtml=()=>{if(!L.length)return"";const T=calcL(),nr=Object.entries(T.nut).sort((a,b)=>pct(b[0],b[1])-pct(a[0],a[1]));return`<div class="kv" style="margin-top:14px"><div class="top"><span class="kk">${Math.round(T.k)}<small>kcal 合計</small></span></div><div class="stt"><div><b>${f1(T.p)}g</b>たんぱく質 P</div><div><b>${f1(T.f)}g</b>脂質 F</div><div><b>${f1(T.c)}g</b>炭水化物 C</div></div>${pfcBar(T)}</div>${nr.length?'<h3>ビタミン・ミネラル合計(データのある食材のみ)</h3>'+nr.map(x=>nutRow(x[0],x[1])).join("")+'<div class="note">※ 栄養素ランキングに載っている食材分だけの集計です。載っていない栄養素は0ではなく不明です。</div>':""}`};
+const sheetHtml=()=>{$("sheet").innerHTML=`<div class="sb"><div class="sbh"><b>🧮 計算リスト</b><button data-close="1" class="lnk">閉じる ✕</button></div>${L.length?L.map((x,i)=>`<div class="li"><span class="ln">${esc(x.n)}</span><input class="lg" type="number" inputmode="decimal" data-i="${i}" value="${x.g}"><span>g</span><b class="lk" id="lk${i}">${Math.round(SMD[x.n].k*x.g/100)}kcal</b><button data-rm="${i}" class="lnk">✕</button></div>`).join(""):'<div class="empty">食材カードの「＋ 計算リストに追加」で追加できます</div>'}<div id="lt">${totalsHtml()}</div>${L.length?'<div style="text-align:center;margin-top:14px"><button data-clr="1" class="lnk">リストを空にする</button></div>':""}</div>`};
+$("lp").onclick=()=>{$("sheet").hidden=false;sheetHtml()};
+$("sheet").onclick=e=>{if(e.target.id==="sheet"||e.target.closest("[data-close]")){$("sheet").hidden=true;return}const rm=e.target.closest("[data-rm]");if(rm){L.splice(+rm.dataset.rm,1);saveL();renderLP();sheetHtml();return}if(e.target.closest("[data-clr]")){L=[];saveL();renderLP();sheetHtml()}};
+$("sheet").oninput=e=>{const g=e.target.closest(".lg");if(!g)return;const i=+g.dataset.i;L[i].g=Math.max(0,parseFloat(g.value)||0);saveL();$("lk"+i).textContent=Math.round(SMD[L[i].n].k*L[i].g/100)+"kcal";$("lt").innerHTML=totalsHtml();renderLP()};
+const delCustom=n=>{CU=CU.filter(o=>o.n!==n);saveC();const o=SMD[n];if(o){SML.splice(SML.indexOf(o),1);delete SMD[n]}L=L.filter(x=>x.n!==n);saveL();renderLP();delete hist[n];ss("nn_hist",JSON.stringify(hist));open.delete("k:"+n);fav.delete("k:"+n);ss("nn_fav",JSON.stringify([...fav]))};
+const num=v=>{const x=parseFloat(v);return isFinite(x)&&x>=0?x:0};
+const saveCustom=()=>{let n=(draft.cn||"").trim();const g=num(draft.cg),st=$("fs");
+if(!n){st.textContent="名前を入力してください";return}if(g<=0){st.textContent="重さ(g)を入力してください";return}
+const P=num(draft.cp),F=num(draft.cf),C=num(draft.cc),K=draft.ck!==undefined&&draft.ck!==""?num(draft.ck):4*P+9*F+4*C,r=100/g;
+if(SMD[n]&&SMD[n].t!=="u")n+="(マイ)";
+const o={n,t:"u",l:(draft.cl||"").trim()||"1食分",g,p:P*r,f:F*r,c:C*r,k:K*r,s:draft.src||"manual"};
+CU=CU.filter(x=>x.n!==n);CU.push(o);saveC();regC(o);adding=false;draft={};qEl.value=n;kcat="all";head();open.add("k:"+n);bump(n);render()};
+const askAI=async()=>{const n=(draft.cn||"").trim(),st=$("fs");
+if(!n){st.textContent="先に食品名を入力してください";return}
+if(!SP){st.textContent="この環境ではClaudeに問い合わせできません。手入力してください";return}
+st.textContent="Claudeに確認中…(初回は利用の許可を求められます)";
+try{const j=await SP.json(`あなたは日本の食品の栄養成分に詳しいアシスタントです。ウェブ検索はできないので、知っている範囲で推定してください。次の食品について、パッケージ表示の「1食分」(なければ1個・1人前)あたりの栄養成分を答えてください。商品を特定できない場合は known を false にし、同種の一般的な商品の目安値を入れてください。JSONのみを出力し、説明文やコードブロックは付けないでください。形式: {"label":"1個","g":重さのg数値,"kcal":数値,"p":たんぱく質g,"f":脂質g,"c":炭水化物g,"known":true,"note":"根拠や注意(40字以内)"}\n食品名: ${n}`,{modelTier:"quick"});
+Object.assign(draft,{cl:String(j.label||""),cg:String(j.g??""),ck:String(j.kcal??""),cp:String(j.p??""),cf:String(j.f??""),cc:String(j.c??""),src:"ai",note:(j.known?"":"商品を特定できず、同種の一般的な値の目安です。")+(j.note||"")});adding=true;render()
+}catch(e){st.textContent=e&&e.code==="not_granted"?"利用が許可されなかったため、手入力してください":"うまく取得できませんでした。手入力してください"}};
+const formHtml=()=>{const v=k=>esc(String(draft[k]??"")),inp=(k,ph,w)=>`<input data-d="${k}" value="${v(k)}" placeholder="${ph}" ${w?'type="number" inputmode="decimal" step="any"':'type="text"'}>`;
+return`<div class="card" style="padding:14px 16px"><b>＋ 食品を追加</b><div class="note" style="margin-top:4px">パッケージの栄養成分表示(1食分あたり)を入力します。kcalが空欄ならP・F・Cから計算します。</div>
+<div class="ff"><label>名前${inp("cn","例: ○○社 サラダチキン",0)}</label><label>一食量の呼び方${inp("cl","例: 1袋",0)}</label><label>重さ(g)${inp("cg","115",1)}</label><label>kcal${inp("ck","120",1)}</label><label>たんぱく質(g)${inp("cp","",1)}</label><label>脂質(g)${inp("cf","",1)}</label><label>炭水化物(g)${inp("cc","",1)}</label></div>
+${draft.src==="ai"?`<div class="p b" style="margin-top:10px"><b>⚠ Claudeの推定値</b>ウェブ検索ではなく、Claudeの知識からの推定です。パッケージの表示と合っているか確認してから保存してください。${draft.note?`<br><span style="color:var(--sub)">${esc(draft.note)}</span>`:""}</div>`:""}
+<div id="fs" class="note" style="margin-top:8px"></div>
+<div class="fbtn">${SP?'<button class="addb" data-fai="1">✨ Claudeに推定してもらう</button>':""}<button class="addb" data-fsave="1">保存</button><button class="lnk" data-fcancel="1">キャンセル</button></div></div>`};
+const addBar=()=>adding?formHtml():'<button class="addb wide" data-addfood="1">＋ 市販品・データにない食品を追加</button>';
+const emptyK=q=>`<div class="empty" style="padding:30px 0 10px">${q?`「${esc(q)}」は登録されていません`:"該当する食品がありません"}</div>${adding?formHtml():`<button class="addb wide" data-addfood="1">＋ ${q?`「${esc(q)}」を追加する`:"食品を追加する"}(Claudeの推定 / 手入力)</button>`}`;
+const bump=n=>{const h=hist[n]||[0,0];hist[n]=[h[0]+1,Date.now()];ss("nn_hist",JSON.stringify(hist))};
+const kv=(n,g)=>{const o=SMD[n],r=g/100,m={p:o.p*r,f:o.f*r,c:o.c*r,k:o.k*r};return`<div class="top"><span class="kk">${Math.round(m.k)}<small>kcal</small></span><span class="mac">${f1(g)}g</span></div><div class="stt"><div><b>${f1(m.p)}g</b>たんぱく質 P</div><div><b>${f1(m.f)}g</b>脂質 F</div><div><b>${f1(m.c)}g</b>炭水化物 C</div></div>${pfcBar(m)}${nutHtml(n,g)}`};
+const upd=card=>{const n=card.dataset.id.slice(2),g=Math.max(0,parseFloat(card.querySelector(".gi").value)||0);card.querySelector(".kv").innerHTML=kv(n,g)};
+const kt=s=>s.replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+96));
+function renderK(q,fo){
+const qq=kt(q),list=SML.filter(o=>(fo?fav.has("k:"+o.n):(kcat==="all"||o.t===kcat))&&(!q||kt(o.n).includes(qq)));
+if(!list.length&&!fo)return emptyK(q);
+if(!list.length)return fo?"":'<div class="empty">該当する食材がありません</div>';
+let h="";
+if(!fo&&!q&&kcat==="all"){
+const es=Object.entries(hist).filter(([n])=>SMD[n]),top=[...es].sort((a,b)=>b[1][0]-a[1][0]||b[1][1]-a[1][1]).slice(0,8),rec=[...es].sort((a,b)=>b[1][1]-a[1][1]).slice(0,6);
+h=es.length?`<div class="hs"><h3>よく見る食材</h3><div class="hc">${top.map(([n,v])=>`<button data-h="${esc(n)}">${esc(n)}<small>${v[0]}回</small></button>`).join("")}</div><h3>最近見た食材</h3><div class="hc">${rec.map(([n])=>`<button data-h="${esc(n)}">${esc(n)}</button>`).join("")}</div><div class="note" style="margin:8px 4px"><button data-hx="1" style="border:0;background:none;color:var(--sub);font:inherit;font-size:12px;text-decoration:underline">履歴を消去</button></div></div>`:'<div class="note" style="margin:8px 4px">食材をタップして開くと「よく見る食材」として履歴に残り、次回からすぐ選べます。</div>'}
+return(fo?"":addBar())+h+list.map(o=>{const key="k:"+o.n,isO=open.has(key)||(q&&list.length<=2);
+return`<div class="card ${isO?"open":""}" data-id="${key}"><div class="hd"><span class="tag">${esc(KC.find(c=>c[0]===o.t)[1])}</span><span class="nm">${hl(o.n,q)}</span><span class="big" style="font-size:18px">${Math.round(o.k*o.g/100)}<small>kcal</small></span>${star(key)}<span class="arr">${isO?"▲":"▼"}</span></div>
+<div class="sm">${esc(o.l)}(${o.g}g) ・ P ${f1(o.p*o.g/100)} ・ F ${f1(o.f*o.g/100)} ・ C ${f1(o.c*o.g/100)}</div>
+<div class="bd"><div class="gr"><span style="font-size:13px;color:var(--sub)">量</span><input class="gi" type="number" inputmode="decimal" min="0" value="${o.g}"><span style="font-size:13px">g</span><button data-g="${o.g}">${esc(o.l)}</button><button data-g="100">100g</button><button data-g="50">50g</button></div><button class="addb" data-add="1">＋ 計算リストに追加</button>
+<div class="kv">${kv(o.n,o.g)}</div><div class="mac" style="margin-top:8px">100gあたり ${Math.round(o.k)}kcal ・ P ${f1(o.p)} ・ F ${f1(o.f)} ・ C ${f1(o.c)}</div>${o.t==="u"?`<div class="note">${o.s==="ai"?"Claudeの推定値(要確認)":"手入力"} ・ <button data-del="${esc(o.n)}" class="lnk">この食品を削除</button></div>`:""}${igBtn(o.n+"レシピ")}</div></div>`}).join("")}
+function render(){
+const q=qEl.value.trim();let h;
+if(tab==="s"){const a=renderN(q,1),b=renderF(q,1),c=renderP(q,1),d=renderK(q,1);h=(a?'<div class="sec">栄養素</div>'+a:"")+(b?'<div class="sec">食材</div>'+b:"")+(c?'<div class="sec">たんぱく質(一食量)</div>'+c:"")+(d?'<div class="sec">カロリー</div>'+d:"")||'<div class="empty">★をタップすると、ここに保存されます</div>'}
+else if(tab==="c")h=renderC(q);else h=(tab==="n"&&focus?banner():"")+{n:renderN,f:renderF,p:renderP,k:renderK}[tab](q,0);
+$("list").innerHTML=h+'<div class="note">※ 数値は日本食品標準成分表・食事摂取基準(2020年版・成人30〜49歳)を参考にした概算です。kcalとPFC(P=たんぱく質・F=脂質・C=炭水化物、単位g)は100gあたりの値と一食量から計算した目安で、調理法で変わります。食事療法・服薬中の方は医師・管理栄養士にご相談ください。</div>';
+}
+$("list").onclick=e=>{
+if(e.target.closest("[data-b]")){const y=focus.y||0;focus=null;tab="c";qEl.value="";head();render();scrollTo(0,y);return}
+if(e.target.closest("[data-x]")){focus=null;head();render();return}
+const cb=e.target.closest(".cb");
+if(cb){const it=(cb.dataset.k==="s"?SY:CR)[+cb.dataset.i];focus={y:scrollY,label:it[1],note:cb.dataset.k==="c"?CRN:"",ids:it[2].map(x=>x[0]),why:Object.fromEntries(it[2])};tab="n";qEl.value="";head();render();scrollTo(0,0);return}
+const ad=e.target.closest("[data-add]");
+if(ad){const card=ad.closest(".card"),n=card.dataset.id.slice(2),g=Math.max(1,parseFloat(card.querySelector(".gi").value)||SMD[n].g);addL(n,g);ad.textContent="✓ 追加しました";setTimeout(()=>{ad.textContent="＋ 計算リストに追加"},1200);return}
+const dl=e.target.closest("[data-del]");
+if(dl){delCustom(dl.dataset.del);render();return}
+if(e.target.closest("[data-addfood]")){adding=true;if(!draft.cn&&qEl.value)draft.cn=qEl.value;render();return}
+if(e.target.closest("[data-fcancel]")){adding=false;render();return}
+if(e.target.closest("[data-fsave]")){saveCustom();return}
+if(e.target.closest("[data-fai]")){askAI();return}
+const hc=e.target.closest("[data-h]");
+if(hc){const n=hc.dataset.h;qEl.value=n;open.add("k:"+n);bump(n);render();scrollTo(0,0);return}
+const gq=e.target.closest("[data-g]");
+if(gq){const card=gq.closest(".card");card.querySelector(".gi").value=gq.dataset.g;upd(card);return}
+if(e.target.closest("[data-hx]")){hist={};ss("nn_hist","{}");render();return}
+const s=e.target.closest(".st");
+if(s){const k=s.dataset.k;fav.has(k)?fav.delete(k):fav.add(k);ss("nn_fav",JSON.stringify([...fav]));tab==="s"?render():s.classList.toggle("on");return}
+const c=e.target.closest(".hd");if(!c)return;const card=c.parentNode,id=card.dataset.id;if(open.has(id))open.delete(id);else{open.add(id);if(id.startsWith("k:"))bump(id.slice(2))}card.classList.toggle("open");c.querySelector(".arr").textContent=open.has(id)?"▲":"▼"};
+$("hs").innerHTML=[[N.length,"栄養素"],["TOP10","食材ランキング"],[PR.length,"高たんぱく食材"],[P.length,"食べ合わせ"]].map(s=>`<div><b>${s[0]}</b>${s[1]}</div>`).join("");
+$("list").oninput=e=>{if(e.target.dataset&&e.target.dataset.d){draft[e.target.dataset.d]=e.target.value;return}const g=e.target.closest(".gi");if(g)upd(g.closest(".card"))};
+qEl.oninput=render;head();render();renderLP();
+// ローディング画面のイラスト(SVG)
+const FOOD='<svg viewBox="0 0 170 150" xmlns="http://www.w3.org/2000/svg"><circle cx="55" cy="62" r="22" fill="#e8553d"/><ellipse cx="47" cy="52" rx="7" ry="4" fill="#fff" opacity=".35"/><path d="M55 40l-7 4 7-1 7 1z" fill="#3f9e5a"/><ellipse cx="102" cy="56" rx="21" ry="27" fill="#8fc24a"/><ellipse cx="102" cy="58" rx="15" ry="20" fill="#e3f0a4"/><circle cx="102" cy="66" r="9" fill="#8a5a33"/><circle cx="82" cy="36" r="17" fill="#f5cf45"/><circle cx="82" cy="36" r="13" fill="#fff0a0"/><path d="M82 23v26M69 36h26M73 27l18 18M91 27L73 45" stroke="#f5cf45" stroke-width="1.6"/><rect x="127" y="60" width="7" height="16" rx="3" fill="#7bbd6a"/><circle cx="130" cy="52" r="14" fill="#3f9e5a"/><circle cx="119" cy="60" r="11" fill="#4cae68"/><circle cx="141" cy="60" r="11" fill="#379452"/><path d="M26 44q-12-14 4-24 4 14-4 24z" fill="#5cc47c"/><path d="M12 68q73 8 146 0-6 58-73 62-67-4-73-62z" fill="#fbf6ea"/><path d="M12 68q73 8 146 0" fill="none" stroke="#e5dcc6" stroke-width="3"/><path d="M30 100q55 14 110 0" fill="none" stroke="#e5dcc6" stroke-width="2" opacity=".8"/></svg>';
+$("spl").innerHTML=FOOD;
+(()=>{const sp=$("splash");let seen=false;try{seen=sessionStorage.getItem("nn_seen")==="1";sessionStorage.setItem("nn_seen","1")}catch(e){}
+const done=()=>{sp.classList.add("out");setTimeout(()=>{sp.style.display="none"},700)};
+if(seen){sp.classList.add("now");done();return}
+Promise.all([document.fonts&&document.fonts.ready,new Promise(r=>setTimeout(r,1100))]).then(done,done);setTimeout(done,3500)})();
+if(typeof claude!=="undefined"&&claude.use)claude.use("sample").then(s=>{SP=s;if(adding)render()}).catch(()=>{});
+</script></body></html>
